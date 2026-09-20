@@ -200,8 +200,14 @@ async function sendButtonOffFiveTimes() {
       console.log(`Sent buttonoff (${i + 1}/5)`);
     } catch (err) {
       console.error('Error sending buttonoff:', err);
-      break;
+      return;
     }
+  }
+  try {
+    await writer.write(encoder.encode('w\n'));
+    console.log('Sent save command (w)');
+  } catch (err) {
+    console.error('Error sending save command:', err);
   }
 }
 
