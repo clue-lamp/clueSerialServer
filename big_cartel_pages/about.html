@@ -543,6 +543,198 @@
       letter-spacing: 0.01em;
     }
 
+    .size-calibrate-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 6px 12px;
+      border: 1px solid rgba(102, 0, 255, 0.22);
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    /* Desktop only — same gate as the real-size preview ring */
+    @media (hover: hover) and (pointer: fine) {
+      .size-calibrate-btn {
+        display: inline-flex;
+      }
+    }
+
+    .size-calibrate-btn:hover {
+      color: var(--purple);
+      border-color: rgba(102, 0, 255, 0.45);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .size-calibrate-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background: rgba(250, 250, 250, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: auto;
+    }
+
+    .size-calibrate-panel.is-open {
+      display: flex;
+    }
+
+    .size-calibrate-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .size-calibrate-ref {
+      --card-w: 320px;
+      width: var(--card-w);
+      /* Keep ISO ID-1 ratio even when width exceeds the control sheet */
+      aspect-ratio: 85.6 / 53.98;
+      height: auto;
+      max-width: none;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1.5px solid rgba(102, 0, 255, 0.45);
+      background:
+        linear-gradient(135deg, rgba(102, 0, 255, 0.04), rgba(102, 0, 255, 0.01));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--purple);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .size-calibrate-card {
+      width: min(420px, 100%);
+      padding: 28px 24px 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(102, 0, 255, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 16px 48px rgba(102, 0, 255, 0.1);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .size-calibrate-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .size-calibrate-card p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .size-calibrate-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .size-calibrate-slider-row label {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .size-calibrate-slider-row input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(102, 0, 255, 0.2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .size-calibrate-slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--purple);
+      cursor: pointer;
+    }
+
+    .size-calibrate-slider-row input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--purple);
+      border: none;
+      cursor: pointer;
+    }
+
+    .size-calibrate-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .size-calibrate-actions button {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      border-radius: 100px;
+      cursor: pointer;
+      border: 1px solid rgba(102, 0, 255, 0.2);
+      background: transparent;
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .size-calibrate-actions button:hover {
+      border-color: rgba(102, 0, 255, 0.4);
+      color: var(--purple);
+    }
+
+    .size-calibrate-actions .size-calibrate-done {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(102, 0, 255, 0.28);
+    }
+
+    .size-calibrate-actions .size-calibrate-done:hover {
+      background: #5500dd;
+      border-color: #5500dd;
+      color: #fff;
+    }
+
     /* ── Stats ── */
     .numbers-section {
       padding: 28px 24px 8px;
@@ -638,6 +830,7 @@
       width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--purple);
+      flex-shrink: 0;
       animation: pulse 2s infinite;
     }
 
@@ -999,8 +1192,7 @@
     }
 
     @media (max-width: 640px) {
-      .section-dots { left: 8px; gap: 10px; }
-      .section-dot { width: 8px; height: 8px; }
+      .section-dots { left: max(6px, env(safe-area-inset-left, 0px)); gap: 12px; }
     }
 
     .faq-a p {
@@ -1238,26 +1430,213 @@
     }
 
     @media (max-width: 720px) {
-      nav.site-nav { padding: 20px 24px; }
-      .creator-inner { grid-template-columns: 1fr; gap: 28px; }
-      .snap-screen--maker { padding: 80px 0 20px; }
-      .creator { padding: 12px 20px 8px; }
-      .numbers-section { padding: 16px 20px 4px; }
-      footer { flex-direction: column; gap: 12px; text-align: center; }
-      .hero { min-height: 100svh; padding: 96px 20px 40px; }
-      .size-strip { margin-top: 28px; }
-      .size-strip__row { gap: 14px; }
+      /* Disable snap — mobile browser chrome show/hide changes viewport and jitters sticky snap */
+      html { scroll-snap-type: none; }
 
-      /* Shader preview: square box + tighter padding so mask center matches canvas (no desktop changes above) */
-      .story { padding: 64px 20px 20px; }
-      .shader-preview { padding: 12px 16px 40px; }
-      .shader-stage { height: min(340px, 42vh); }
-      #shader-container {
+      .hero,
+      .snap-screen,
+      .faq-section {
+        scroll-snap-align: none;
+        scroll-snap-stop: normal;
+      }
+
+      .hero,
+      .snap-screen {
+        max-height: none;
+        min-height: 0;
+      }
+
+      .hero {
+        /* Avoid svh/vh — chrome collapse makes these jump on Brave/iOS */
+        min-height: 0;
+        padding: 88px 20px 36px;
+        padding-left: max(28px, calc(16px + env(safe-area-inset-left, 0px)));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+      }
+
+      .hero h1 {
+        font-size: clamp(1.85rem, 9vw, 2.6rem);
+      }
+
+      .hero-desc {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-top: 20px;
+      }
+
+      .size-strip { margin-top: 22px; }
+      .size-strip__toggle { margin-bottom: 20px; }
+      .size-strip__row { gap: 10px; }
+      .size-orb { gap: 10px; }
+      .size-orb__stage { height: clamp(100px, 26vw, 140px); }
+      .size-orb[data-size="18"] .size-orb__disc { --orb: clamp(68px, 16vw, 84px); }
+      .size-orb[data-size="28"] .size-orb__disc { --orb: clamp(88px, 21vw, 112px); }
+      .size-orb[data-size="37"] .size-orb__disc { --orb: clamp(100px, 26vw, 132px); }
+      .size-orb__label { font-size: 0.8rem; }
+      .size-orb__price { font-size: 0.68rem; }
+
+      /* Real-cm preview is desktop-only — huge on phones and blocks product taps */
+      .size-orb-life { display: none !important; }
+      .size-calibrate-btn,
+      .size-calibrate-panel { display: none !important; }
+
+      .snap-screen--idea {
+        overflow: visible;
+        justify-content: flex-start;
+        padding-bottom: 24px;
+      }
+
+      .snap-screen--maker {
+        padding: 72px 0 24px;
+        max-height: none;
+        overflow: visible;
+      }
+
+      nav.site-nav {
+        padding: 16px 20px;
+        padding-top: max(16px, env(safe-area-inset-top, 0px));
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+      }
+
+      .logo { font-size: 1.5rem; }
+      .shop-btn { padding: 9px 18px; font-size: 0.8rem; }
+
+      .section-dots {
+        left: max(6px, env(safe-area-inset-left, 0px));
+        gap: 14px;
+      }
+
+      .section-dot {
+        width: 8px;
+        height: 8px;
+        position: relative;
+      }
+
+      .section-dot::after {
+        content: '';
+        position: absolute;
+        inset: -11px;
+      }
+
+      .creator-inner { grid-template-columns: 1fr; gap: 28px; }
+      .creator {
+        padding: 12px 20px 8px;
+        padding-left: max(28px, calc(16px + env(safe-area-inset-left, 0px)));
+      }
+      .numbers-section {
+        padding: 16px 20px 4px;
+        padding-left: max(28px, calc(16px + env(safe-area-inset-left, 0px)));
+      }
+      .stat-row { gap: 18px 28px; padding-top: 12px; }
+      .stat-number { font-size: 1.85rem; }
+      .stat-label { font-size: 0.72rem; max-width: 6.5rem; }
+
+      .story {
+        padding: 48px 20px 12px;
+        padding-left: max(28px, calc(16px + env(safe-area-inset-left, 0px)));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+        text-align: center;
+      }
+      .story-inner { text-align: center; }
+      .story .section-label {
+        text-align: center;
+      }
+      .story h2 {
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .story p {
+        font-size: 0.92rem;
+        line-height: 1.7;
+        margin-bottom: 12px;
+        text-align: left;
+      }
+
+      .inspiration-pill {
+        display: flex;
+        max-width: 100%;
+        box-sizing: border-box;
+        align-items: flex-start;
+        gap: 10px;
+        border-radius: 16px;
+        padding: 10px 14px;
+        line-height: 1.45;
+        text-align: left;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .inspiration-pill .dot {
+        flex: 0 0 8px;
+        width: 8px;
+        height: 8px;
+        margin-top: 0.35em;
+      }
+
+      .inspiration-pill__text {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .shader-preview {
+        padding: 8px 16px 36px;
+        padding-left: max(24px, calc(12px + env(safe-area-inset-left, 0px)));
+      }
+
+      /* Stage must match square canvas — fixed vh height was shorter than 88vw square */
+      .shader-stage {
+        width: min(260px, 72vw);
         height: auto;
         aspect-ratio: 1;
-        max-width: min(100%, 92vw);
-        --grain-opacity: 0.4; /* subtler grain on phone */
+        margin: 0 auto;
       }
+      #shader-container {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        max-width: none;
+        --grain-opacity: 0.4;
+      }
+      .art-caption {
+        margin-top: 22px;
+      }
+      .speed-control {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-top: 14px;
+      }
+      .speed-control input[type=range] {
+        width: min(180px, 52vw);
+      }
+
+      .faq-section {
+        padding: 64px 20px 80px;
+        padding-left: max(28px, calc(16px + env(safe-area-inset-left, 0px)));
+        padding-bottom: max(80px, calc(48px + env(safe-area-inset-bottom, 0px)));
+      }
+      .faq-page-title {
+        font-size: clamp(1.35rem, 6.5vw, 1.85rem);
+      }
+      .faq-q {
+        font-size: 0.95rem;
+        padding: 16px 0;
+        min-height: 44px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* No hover / touch: never show life-size ring */
+    @media (hover: none), (pointer: coarse) {
+      .size-orb-life { display: none !important; }
+      .size-calibrate-btn,
+      .size-calibrate-panel { display: none !important; }
     }
   </style>
 </head>
@@ -1334,6 +1713,10 @@
         </span>
       </a>
     </div>
+
+    <button type="button" class="size-calibrate-btn" id="size-calibrate-open">
+      calibrate size preview
+    </button>
   </div>
 
   <p class="hero-desc">
@@ -1341,6 +1724,24 @@
     <span class="hero-desc__stanza">every frame is computed live — no two moments are ever&nbsp;the&nbsp;same.</span>
   </p>
 </section>
+
+<div class="size-calibrate-panel" id="size-calibrate-panel" role="dialog" aria-modal="true" aria-labelledby="size-calibrate-title" hidden>
+  <div class="size-calibrate-stage">
+    <div class="size-calibrate-ref" id="size-calibrate-ref" aria-hidden="true">credit card</div>
+  </div>
+  <div class="size-calibrate-card">
+    <h3 id="size-calibrate-title">calibrate size preview</h3>
+    <p>hold a credit card against the screen and drag the slider until the outline matches the card’s&nbsp;width.</p>
+    <div class="size-calibrate-slider-row">
+      <label for="size-calibrate-slider">width</label>
+      <input type="range" id="size-calibrate-slider" min="180" max="520" step="1" value="320" aria-label="Credit card width" />
+    </div>
+    <div class="size-calibrate-actions">
+      <button type="button" id="size-calibrate-reset">reset</button>
+      <button type="button" class="size-calibrate-done" id="size-calibrate-done">done</button>
+    </div>
+  </div>
+</div>
 
 <div class="divider"></div>
 
@@ -1364,7 +1765,7 @@
     </p>
     <div class="inspiration-pill">
       <span class="dot"></span>
-      inspired by Wojciech Fangor — Polish op-art pioneer
+      <span class="inspiration-pill__text">inspired by Wojciech Fangor — Polish op-art pioneer</span>
     </div>
   </div>
 </section>
@@ -2216,9 +2617,20 @@
     btn.addEventListener('click', () => applySeries(btn.dataset.series));
   });
 
-  // Life-size circle: physical cm via CSS `cm` — independent of image crop zoom.
-  // Stays visible while moving across sizes; morphs 18 ↔ 28 ↔ 37 smoothly.
-  // Starts on 28cm; remembers the last hovered size (no snap-back).
+  // Life-size circle: desktop / fine pointer only.
+  // Physical size uses calibrated px/cm (credit-card slider) when available.
+  const fineHover =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const narrowLife =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(max-width: 720px)').matches;
+
+  if (!fineHover || narrowLife) {
+    // Touch / narrow: size orbs navigate normally — no real-size overlay.
+    document.getElementById('size-calibrate-open')?.remove();
+    document.getElementById('size-calibrate-panel')?.remove();
+  } else {
   const life = document.createElement('div');
   life.className = 'size-orb-life';
   life.setAttribute('aria-hidden', 'true');
@@ -2227,14 +2639,42 @@
   const defaultOrb = strip.querySelector('.size-orb[data-size="28"]');
   let activeOrb = null;
 
-  // Calibrated from ruler: 13.5→18 then 18.5→18
-  const LIFE_CM_SCALE = 1.22 * (18 / 13.5) * (18 / 18.5); // ≈ 1.583
-  // Offset of preview center from product disc center (physical cm)
+  // Fallback until user calibrates (legacy ruler tune ≈ 1.583 × CSS cm)
+  const LIFE_CM_SCALE = 1.22 * (18 / 13.5) * (18 / 18.5);
+  const CARD_WIDTH_CM = 85.6 / 10; // ISO/IEC 7810 ID-1 width
+  const STORAGE_KEY = 'clue-life-px-per-cm';
   const LIFE_OFFSET_CM = {
-    18: { x: 4.94, y: -2.64 },
+    18: { x: 0.00, y: -2.64 },
     28: { x: 4.20, y: 0.00 },
     37: { x: -12.06, y: 8.53 },
   };
+
+  function measureCssCmPx() {
+    const el = document.createElement('div');
+    el.style.cssText = 'position:absolute;left:-9999px;top:0;width:1cm;height:1cm;visibility:hidden;pointer-events:none;';
+    document.body.appendChild(el);
+    const px = el.getBoundingClientRect().width;
+    el.remove();
+    return px > 1 ? px : 37.7952755906;
+  }
+
+  function defaultPxPerCm() {
+    return measureCssCmPx() * LIFE_CM_SCALE;
+  }
+
+  function loadPxPerCm() {
+    try {
+      const n = Number(localStorage.getItem(STORAGE_KEY));
+      if (Number.isFinite(n) && n >= 12 && n <= 180) return n;
+    } catch (_) { /* ignore */ }
+    return defaultPxPerCm();
+  }
+
+  function savePxPerCm(px) {
+    try { localStorage.setItem(STORAGE_KEY, String(px)); } catch (_) { /* ignore */ }
+  }
+
+  let pxPerCm = loadPxPerCm();
 
   function pinchScale() {
     return (window.visualViewport && window.visualViewport.scale) || 1;
@@ -2261,13 +2701,21 @@
     }
 
     const rect = disc.getBoundingClientRect();
-    const scale = LIFE_CM_SCALE / pinchScale();
+    const pinch = pinchScale();
+    const px = (pxPerCm * cm) / pinch;
     const o = LIFE_OFFSET_CM[cm] || { x: 0, y: 0 };
-    life.style.width = cm + 'cm';
-    life.style.height = cm + 'cm';
-    life.style.left = 'calc(' + (rect.left + rect.width / 2) + 'px + ' + o.x + 'cm)';
-    life.style.top = 'calc(' + (rect.top + rect.height / 2) + 'px + ' + o.y + 'cm)';
-    life.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+    // 18cm: center on the page; other sizes stay anchored to the disc
+    const centerX = cm === 18
+      ? window.innerWidth / 2
+      : rect.left + rect.width / 2 + (o.x * pxPerCm) / pinch;
+    const centerY = cm === 18
+      ? window.innerHeight / 2
+      : rect.top + rect.height / 2 + (o.y * pxPerCm) / pinch;
+    life.style.width = px + 'px';
+    life.style.height = px + 'px';
+    life.style.left = centerX + 'px';
+    life.style.top = centerY + 'px';
+    life.style.transform = 'translate(-50%, -50%)';
     life.classList.add('is-visible');
     activeOrb = orb;
   }
@@ -2281,26 +2729,74 @@
     else showDefaultLife();
   }
 
-  const fineHover =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (fineHover && sizeRow) {
+  if (sizeRow) {
     sizeRow.addEventListener('pointerover', (e) => {
       const orb = e.target.closest('.size-orb');
       if (orb && sizeRow.contains(orb)) placeLife(orb);
     });
-  } else {
-    strip.querySelectorAll('.size-orb').forEach((orb) => {
-      orb.addEventListener('click', (e) => {
-        if (activeOrb === orb && life.classList.contains('is-visible')) {
-          return;
-        }
-        e.preventDefault();
-        placeLife(orb);
-      });
+  }
+
+  // ── Credit-card calibration ───────────────────────────────────────────────
+  const panel = document.getElementById('size-calibrate-panel');
+  const openBtn = document.getElementById('size-calibrate-open');
+  const doneBtn = document.getElementById('size-calibrate-done');
+  const resetBtn = document.getElementById('size-calibrate-reset');
+  const slider = document.getElementById('size-calibrate-slider');
+  const ref = document.getElementById('size-calibrate-ref');
+
+  function cardWidthFromPxPerCm(ppc) {
+    return Math.round(ppc * CARD_WIDTH_CM);
+  }
+
+  function applyCardWidth(px) {
+    if (!ref || !slider) return;
+    const clamped = Math.max(Number(slider.min), Math.min(Number(slider.max), px));
+    slider.value = String(clamped);
+    ref.style.setProperty('--card-w', clamped + 'px');
+  }
+
+  function openCalibrate() {
+    if (!panel) return;
+    applyCardWidth(cardWidthFromPxPerCm(pxPerCm));
+    panel.hidden = false;
+    panel.classList.add('is-open');
+    life.classList.remove('is-visible');
+    slider && slider.focus();
+  }
+
+  function closeCalibrate(save) {
+    if (!panel) return;
+    if (save && slider) {
+      pxPerCm = Number(slider.value) / CARD_WIDTH_CM;
+      savePxPerCm(pxPerCm);
+    }
+    panel.classList.remove('is-open');
+    panel.hidden = true;
+    refreshLife();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openCalibrate);
+  if (doneBtn) doneBtn.addEventListener('click', () => closeCalibrate(true));
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      applyCardWidth(cardWidthFromPxPerCm(defaultPxPerCm()));
     });
   }
+  if (slider) {
+    slider.addEventListener('input', () => {
+      applyCardWidth(Number(slider.value));
+    });
+  }
+  if (panel) {
+    panel.addEventListener('click', (e) => {
+      if (e.target === panel) closeCalibrate(false);
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel && panel.classList.contains('is-open')) {
+      closeCalibrate(false);
+    }
+  });
 
   requestAnimationFrame(() => requestAnimationFrame(showDefaultLife));
 
@@ -2310,8 +2806,10 @@
     window.visualViewport.addEventListener('resize', refreshLife);
     window.visualViewport.addEventListener('scroll', refreshLife);
   }
+  }
 
 })();
+
 
 </script>
 </body>

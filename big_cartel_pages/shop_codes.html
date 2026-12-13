@@ -1,0 +1,338 @@
+<!--
+  clue. — Big Cartel shop skin (paste into Design → Customize → Advanced)
+
+  GOAL: make the default shop (products, cart, header) feel like about.html —
+  Inter type, #fafafa + soft blobs, purple accents, clean cards.
+
+  ── 1) CUSTOM CSS ───────────────────────────────────────────────────────────
+  Big Cartel admin → Design → Customize → Advanced → Custom CSS
+  Paste everything between BEGIN CUSTOM CSS and END CUSTOM CSS.
+
+  ── 2) FOOTER CODE ──────────────────────────────────────────────────────────
+  Same screen → Footer code (or “Code injection” at bottom of theme settings)
+  Paste everything between BEGIN FOOTER CODE and END FOOTER CODE.
+
+  ── 3) HOMEPAGE (optional, strongest landing feel) ───────────────────────────
+  • Upload about.html as a Custom Page (e.g. slug: about or leave as home).
+  • Settings → Homepage → set that page as your store homepage.
+  • Keep /products as the shop; link “products” in the nav to /products.
+
+  ── 4) THEME SETTINGS (quick wins in the UI, no code) ───────────────────────
+  • Colors: background #fafafa, accent #6600ff, text #3a3a3a
+  • Typography: pick a clean sans if Inter isn’t available in the picker
+  • Product grid: fewer columns on desktop if the theme allows
+  • Hide heavy header background / borders if the theme exposes toggles
+
+  NOTE: class names differ per Big Cartel theme. This file targets themes that use
+  .header-nav-container (common on newer BC themes). Inspect your live shop once;
+  adjust selectors marked with “theme” below if something doesn’t move.
+-->
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BEGIN CUSTOM CSS — paste into Big Cartel Custom CSS
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --clue-purple: #6600ff;
+  --clue-text: #3a3a3a;
+  --clue-text-light: #6a6a6a;
+  --clue-bg: #fafafa;
+  --clue-line: rgba(102, 0, 255, 0.12);
+  --clue-shadow: 0 8px 28px rgba(102, 0, 255, 0.08);
+}
+
+html {
+  background-color: var(--clue-bg) !important;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  color: var(--clue-text) !important;
+  background: transparent !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated canvas from footer code sits behind everything */
+#clue-shop-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* theme — main wrapper: keep products/header above canvas */
+#page,
+#Page,
+#site,
+.site,
+#wrapper,
+.wrapper,
+main,
+.content,
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header / nav ── */
+.header-nav-container {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: 20px 0 !important;
+}
+
+.header-nav-container a,
+.site-header a,
+header a {
+  color: var(--clue-text) !important;
+  text-decoration: none;
+}
+
+.store-name,
+.site-title,
+.header-nav-container .store-name {
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--clue-purple) !important;
+}
+
+/* Nav links: lowercase, spaced like about page */
+.header-nav-container nav a,
+.site-nav a {
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: lowercase !important;
+}
+
+/* ── Product grid ── */
+.product-list,
+.products,
+#products {
+  gap: 28px;
+}
+
+.product,
+.product-card,
+.products li {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid var(--clue-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--clue-shadow) !important;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product:hover,
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(102, 0, 255, 0.12) !important;
+}
+
+.product-name,
+.product-title,
+.product h2,
+.product h3 {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--clue-text) !important;
+}
+
+.product-price,
+.price {
+  color: var(--clue-text-light) !important;
+  font-size: 0.9rem !important;
+}
+
+/* Product images: soft circular crop like about size orbs (optional) */
+.product-image img,
+.product img {
+  border-radius: 12px;
+}
+
+/* ── Buttons (add to cart, checkout) ── */
+.button,
+button,
+input[type="submit"],
+.btn,
+.add-to-cart,
+.cart-button {
+  font-family: inherit !important;
+  border-radius: 100px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: lowercase !important;
+}
+
+.button-primary,
+.add-to-cart,
+input[type="submit"] {
+  background: var(--clue-purple) !important;
+  border-color: var(--clue-purple) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 14px rgba(102, 0, 255, 0.28);
+}
+
+.button-primary:hover,
+.add-to-cart:hover,
+input[type="submit"]:hover {
+  background: #5500dd !important;
+  border-color: #5500dd !important;
+}
+
+/* ── Product detail page ── */
+.product-details,
+.product-detail {
+  max-width: 960px;
+}
+
+.product-description,
+.description {
+  color: var(--clue-text-light) !important;
+  line-height: 1.75 !important;
+  font-size: 1rem !important;
+}
+
+/* ── Footer ── */
+footer,
+.site-footer {
+  background: transparent !important;
+  border-top: 1px solid var(--clue-line) !important;
+  color: var(--clue-text-light) !important;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: var(--clue-purple) !important;
+}
+
+/* ── Mobile ── */
+@media (max-width: 720px) {
+  .header-nav-container {
+    padding: 16px 0 !important;
+  }
+
+  .product-list,
+  .products {
+    gap: 16px;
+  }
+}
+</style>
+<!-- END CUSTOM CSS -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BEGIN FOOTER CODE — paste into Big Cartel Footer code
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<canvas id="clue-shop-bg-canvas" aria-hidden="true"></canvas>
+<script>
+(function () {
+  var CONFIG = {
+    canvasId: 'clue-shop-bg-canvas',
+    baseFill: '#fafafa',
+    blobAlpha: 0.38,
+    speedScale: 1,
+    radiusMinRatio: 0.25,
+    radiusRangeRatio: 0.2,
+    colors: [
+      [255, 160, 200],
+      [160, 180, 255],
+      [255, 220, 160],
+      [180, 240, 200],
+      [210, 170, 255]
+    ]
+  };
+
+  var canvas = document.getElementById(CONFIG.canvasId);
+  var ctx = canvas && canvas.getContext('2d');
+  if (!canvas || !ctx) return;
+
+  if (canvas.parentNode === document.body && document.body.firstElementChild !== canvas) {
+    document.body.insertBefore(canvas, document.body.firstElementChild);
+  }
+
+  var W = 0, H = 0, blobs;
+
+  function initBlobs() {
+    blobs = CONFIG.colors.map(function (rgb) {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: W * (CONFIG.radiusMinRatio + Math.random() * CONFIG.radiusRangeRatio),
+        rgb: rgb,
+        vx: (Math.random() - 0.5) * 0.3 * CONFIG.speedScale,
+        vy: (Math.random() - 0.5) * 0.3 * CONFIG.speedScale
+      };
+    });
+  }
+
+  function scaleBlobsTo(newW, newH) {
+    if (W < 1 || H < 1 || !blobs) return false;
+    var sx = newW / W, sy = newH / H, sR = Math.sqrt(sx * sy);
+    blobs.forEach(function (b) {
+      b.x *= sx; b.y *= sy; b.r *= sR;
+      b.x = Math.max(-b.r, Math.min(newW + b.r, b.x));
+      b.y = Math.max(-b.r, Math.min(newH + b.r, b.y));
+    });
+    return true;
+  }
+
+  function applyResize() {
+    var newW = window.innerWidth, newH = window.innerHeight;
+    if (newW < 1 || newH < 1) return;
+    if (W < 1 || H < 1) {
+      W = newW; H = newH;
+      canvas.width = W; canvas.height = H;
+      initBlobs();
+      return;
+    }
+    if (newW === W && newH === H) return;
+    scaleBlobsTo(newW, newH);
+    W = newW; H = newH;
+    canvas.width = W; canvas.height = H;
+  }
+
+  var resizeRaf = 0;
+  function scheduleResize() {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(function () {
+      resizeRaf = 0;
+      applyResize();
+    });
+  }
+
+  function draw() {
+    if (W < 1 || H < 1 || !blobs) {
+      requestAnimationFrame(draw);
+      return;
+    }
+    var a = CONFIG.blobAlpha;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = CONFIG.baseFill;
+    ctx.fillRect(0, 0, W, H);
+    blobs.forEach(function (b) {
+      var grd = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      grd.addColorStop(0, 'rgba(' + b.rgb.join(',') + ',' + a + ')');
+      grd.addColorStop(1, 'rgba(' + b.rgb.join(',') + ',0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+      b.x += b.vx; b.y += b.vy;
+      if (b.x < -b.r || b.x > W + b.r) b.vx *= -1;
+      if (b.y < -b.r || b.y > H + b.r) b.vy *= -1;
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', scheduleResize);
+  applyResize();
+  draw();
+})();
+</script>
+<!-- END FOOTER CODE -->
